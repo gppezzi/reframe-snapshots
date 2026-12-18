@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reframe-snapshots — Pages smoke test</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 60rem; }
+  code { background: #f2f2f2; padding: 0 .25em; }
+  .ok { color: #0a7d28; } .bad { color: #b3261e; }
+</style>
+</head>
+<body>
+<h1>reframe-snapshots — GitHub Pages smoke test</h1>
+<p>This page only proves Pages serves HTML and that same-origin <code>fetch()</code> of the published artifacts works. It will be replaced by the generated matrix view.</p>
+<p id="status">Checking manifest.json …</p>
+<pre id="out"></pre>
+<script>
+(async () => {
+  const el = document.getElementById('status'), out = document.getElementById('out');
+  try {
+    const r = await fetch('./manifest.json?' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const m = await r.json();
+    el.className = 'ok';
+    el.textContent = 'OK — manifest.json loaded, ' + (m.systems || []).length + ' systems, generated ' + (m.generated_utc || '?');
+    out.textContent = JSON.stringify(m, null, 2);
+  } catch (e) {
+    el.className = 'bad';
+    el.textContent = 'FAILED — ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>
